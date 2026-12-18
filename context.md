@@ -18,7 +18,7 @@ Link relevant [specs](docs/specs/README.md). Completed changes retain durable ra
 
 ## Purpose
 
-Personal Neovim config (public). Neovim 0.13+, lazy.nvim.
+Personal Neovim config (public). Minimum Neovim 0.13: `init.lua` stops with an error on older versions, so 0.13 APIs can be used freely. lazy.nvim.
 
 - `init.lua` loads `lua/config/*`, `lua/termi.lua`, `lua/agents/` and `lua/plugins/*`.
 - `lua/agents/` runs the installed `claude`, `codex` and `grok` CLIs. It must never read, store or forward credentials.

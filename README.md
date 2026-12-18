@@ -1,6 +1,6 @@
 # nvim
 
-My Neovim config. Neovim 0.13+, [lazy.nvim](https://github.com/folke/lazy.nvim), Lua formatted by [StyLua](https://github.com/JohnnyMorganz/StyLua) with its defaults.
+My Neovim config. Requires Neovim 0.13 or newer; [lazy.nvim](https://github.com/folke/lazy.nvim), Lua formatted by [StyLua](https://github.com/JohnnyMorganz/StyLua) with its defaults.
 
 ## Install
 
