@@ -55,6 +55,8 @@ Inside [Termi](https://github.com/mrlemoos/Termi) (`TERM_PROGRAM=Termi`):
 - One-shot agent runs report `working` and `idle` to Termi's companion through `$TERMI_STATE_DIR/$TERMI_TAB`.
 - Dragging files from Termi's tree (⌘B) pastes `@path`. In normal mode this opens the files.
 
+From Termi's side, files clicked in its ⌘B tree open in this nvim when it runs in a pane on the screen, over nvim's default RPC socket; otherwise Termi starts nvim in a split. Markdown stays in Termi's reader. No config here is needed for that.
+
 Interactive agents inside nvim inherit `TERMI_*`, so Claude Code hooks that write state still reach the companion.
 
 ## Other keys
