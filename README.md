@@ -5,7 +5,7 @@ My Neovim config. Requires Neovim 0.13 or newer; [lazy.nvim](https://github.com/
 ## Install
 
 ```sh
-brew install neovim stylua ripgrep fd lazygit
+brew install neovim stylua ripgrep fd lazygit tree-sitter-cli
 git clone https://github.com/mrlemoos/nvim ~/.config/nvim
 nvim   # plugins and LSP servers install on first run
 ```
@@ -25,7 +25,10 @@ v() { if [ $# -eq 0 ]; then nvim .; else nvim "$@"; fi }
 | LSP | mason, mason-lspconfig, nvim-lspconfig, lazydev, blink.cmp |
 | Format | conform (stylua, prettier) on save |
 | Git | gitsigns, fugitive, lazygit through snacks |
+| Syntax | nvim-treesitter (main), parsers compiled with the tree-sitter CLI |
 | UI | tokyonight, lualine, which-key, snacks (picker, input, notifier) |
+
+Tree-sitter highlighting: TypeScript, TSX, JavaScript, JSON, CSS, HTML, Svelte, Astro, Elixir (plus HEEx/EEx), Erlang, Python, Rust, Bash, YAML, TOML, Lua, Markdown, C and Vimscript. Add a parser name to `lua/plugins/treesitter.lua` to cover another language.
 
 LSP servers: lua_ls, vtsls, eslint, jsonls, html, cssls, tailwindcss, bashls, pyright, rust_analyzer, yamlls, marksman.
 
