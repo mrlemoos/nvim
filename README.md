@@ -30,7 +30,7 @@ v() { if [ $# -eq 0 ]; then nvim .; else nvim "$@"; fi }
 
 Tree-sitter highlighting: TypeScript, TSX, JavaScript, JSON, CSS, HTML, Svelte, Astro, Elixir (plus HEEx/EEx), Erlang, Python, Rust, Bash, YAML, TOML, Lua, Markdown, C and Vimscript. Add a parser name to `lua/plugins/treesitter.lua` to cover another language.
 
-LSP servers: lua_ls, vtsls, eslint, jsonls, html, cssls, tailwindcss, bashls, pyright, rust_analyzer, yamlls, marksman.
+LSP servers: lua_ls, vtsls, eslint, jsonls, html, cssls, tailwindcss, svelte, astro, bashls, pyright, rust_analyzer, yamlls, marksman, expert (Elixir) and elp (Erlang). Expert and ELP need Elixir and Erlang on PATH (`brew install elixir`).
 
 ## Agents
 

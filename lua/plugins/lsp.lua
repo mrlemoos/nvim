@@ -11,6 +11,10 @@ local servers = {
 	"rust_analyzer",
 	"yamlls",
 	"marksman",
+	"svelte",
+	"astro",
+	"expert", -- Elixir (official server; needs elixir on PATH)
+	"elp", -- Erlang Language Platform (needs erl on PATH)
 }
 
 return {
