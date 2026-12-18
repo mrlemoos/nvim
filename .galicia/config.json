@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "agents": [
+    "codex",
+    "claude",
+    "grok"
+  ],
+  "skills": [
+    "terse",
+    "rubberduck",
+    "spec",
+    "breakdown",
+    "find-rc",
+    "unit-test",
+    "behavioural-test",
+    "e2e-test",
+    "layout-shift",
+    "commit"
+  ],
+  "cadence": "ask",
+  "hooks": false
+}

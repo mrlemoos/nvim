@@ -1,0 +1,59 @@
+# nvim
+
+My Neovim config. Neovim 0.13+, [lazy.nvim](https://github.com/folke/lazy.nvim), Lua formatted by [StyLua](https://github.com/JohnnyMorganz/StyLua) with its defaults.
+
+## Install
+
+```sh
+brew install neovim stylua ripgrep fd lazygit
+git clone https://github.com/mrlemoos/nvim ~/.config/nvim
+nvim   # plugins and LSP servers install on first run
+```
+
+Shell shortcut (`~/.zshrc`):
+
+```sh
+v() { if [ $# -eq 0 ]; then nvim .; else nvim "$@"; fi }
+```
+
+`v` opens the current folder. `v src/` or `v init.lua` opens a folder or file.
+
+## What's in it
+
+| Area | Plugins |
+| --- | --- |
+| LSP | mason, mason-lspconfig, nvim-lspconfig, lazydev, blink.cmp |
+| Format | conform (stylua, prettier) on save |
+| Git | gitsigns, fugitive, lazygit through snacks |
+| UI | tokyonight, lualine, which-key, snacks (picker, input, notifier) |
+
+LSP servers: lua_ls, vtsls, eslint, jsonls, html, cssls, tailwindcss, bashls, pyright, rust_analyzer, yamlls, marksman.
+
+## Agents
+
+`lua/agents/` drives the agent CLIs already installed on your machine: `claude`, `codex` and `grok`. They run as themselves, so they use your existing sign-ins and subscriptions. The config never touches credentials.
+
+| Key | Command | Action |
+| --- | --- | --- |
+| `<leader>aa` | `:Agent` | Toggle the default agent in a side terminal |
+| `<leader>ac` / `ax` / `ag` | `:Agent claude` … | Toggle Claude / Codex / Grok |
+| `<leader>ap` | `:AgentPrompt [agent]` | Prompt the session with the current file as `@path`. In visual mode, sends the selection |
+| `<leader>aP` | | Pick an agent, then prompt |
+| `<leader>aq` | `:AgentAsk [agent]` | One-shot headless answer in a scratch split (`q` closes) |
+| `<leader>as` | `:AgentDefault [agent]` | Change the default agent |
+
+`:AgentPrompt codex explain this` sends a prompt without the input box. Add agents with `require("agents").setup({ agents = { name = { label, cmd, ask } } })`.
+
+## Termi
+
+Inside [Termi](https://github.com/mrlemoos/Termi) (`TERM_PROGRAM=Termi`):
+
+- Reads `~/.config/termi/settings`. A transparent background follows glass mode, and Nerd Font icons appear only when the font has them.
+- One-shot agent runs report `working` and `idle` to Termi's companion through `$TERMI_STATE_DIR/$TERMI_TAB`.
+- Dragging files from Termi's tree (⌘B) pastes `@path`. In normal mode this opens the files.
+
+Interactive agents inside nvim inherit `TERMI_*`, so Claude Code hooks that write state still reach the companion.
+
+## Other keys
+
+`<space>` is leader. `<leader><space>` finds files, `<leader>fg` greps, `<leader>gg` opens lazygit. `gd`/`gr` go to the definition and references. `<leader>lr` renames, `<leader>la` runs code actions, `<leader>lf` formats. `]h`/`[h` move between hunks. `<C-\><C-\>` leaves terminal mode.
